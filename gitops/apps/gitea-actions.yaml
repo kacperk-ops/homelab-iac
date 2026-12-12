@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitea-actions
+  namespace: argocd
+spec:
+  project: infrastructure
+  source:
+    repoURL: https://dl.gitea.com/charts/
+    chart: actions
+    targetRevision: 0.1.2
+    helm:
+      releaseName: gitea-actions
+      valuesObject:
+        enabled: true
+        statefulset:
+          dind:
+            extraArgs:
+              - --insecure-registry=gitea-http:3000
+          timezone: Europe/Warsaw
+        existingSecret: gitea-actions-token
+        existingSecretKey: token
+        giteaRootURL: http://gitea-http:3000
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitea
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

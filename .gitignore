@@ -30,3 +30,4 @@ k3s/
 gitops/config/cert-manager/ca-cert-secret.yaml
 gitops/config/monitoring/grafana-admin-secret.yaml
 gitops/config/gitea/gitea-admin-secret.yaml
+gitops/config/gitea-actions/gitea-token-secret.yaml
